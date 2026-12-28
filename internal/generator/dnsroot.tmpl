@@ -6,19 +6,18 @@
 // InterNIC update:  {{ .rootfile.LastUpdate }}
 // ----------------------------------------------------------------
 
-package {{.package}}
-
+package {{ .package }}
 
 import "github.com/kwitsch/dnsroot/pkg/model"
 
 var _rootServers = model.NewRoot([]*model.RootServer{
 {{- range $server := .rootfile.Servers }}
-    {
-		Name:       "{{ $server.Name }}",
-		Formerly:   "{{ $server.Formerly }}",
-		OperatedBy: "{{ $server.OperatedBy }}",
-		A:          "{{ $server.A }}",
-		AAAA:       "{{ $server.AAAA }}",
+	{
+		Name:       {{ printf "%q" $server.Name }},
+		Formerly:   {{ printf "%q" $server.Formerly }},
+		OperatedBy: {{ printf "%q" $server.OperatedBy }},
+		A:          {{ printf "%q" $server.A }},
+		AAAA:       {{ printf "%q" $server.AAAA }},
 	},
 {{- end}}
 })
