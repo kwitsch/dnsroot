@@ -6,9 +6,9 @@ import "net"
 type RootServer struct {
 	// Official name of the root server
 	Name string
-	// Former name of the root server(if any)
+	// Former name of the root server (if any)
 	Formerly string
-	// Organization that operates the root server(if any)
+	// Organization that operates the root server (if any)
 	OperatedBy string
 	// IPv4 address of the root server
 	A string
