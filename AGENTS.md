@@ -50,7 +50,9 @@ The race detector needs a 48-bit address space on arm64. On a Raspberry Pi it fa
 
 ## CI and releases
 
-- `ci.yml` runs on every pull request and on `main`: linters and tests with the race detector. It needs no secrets. Nothing is published; users get the module from the repository.
+- `ci.yml` runs on every pull request, including those of Dependabot, and on `main`: linters, build and tests with the race detector. It needs no secrets. GitHub does not start it while a pull request has a merge conflict.
+- The jobs run on `ubuntu-slim`: one CPU, at most 15 minutes and no Docker, so no step may need a container.
+- Nothing is published; users get the module from the repository.
 - Actions are pinned to a commit with the version as a comment; Dependabot updates them. The versions of `golangci-lint` and `actionlint` in `ci.yml` are raised by hand.
 
 ## Commits and pull requests
