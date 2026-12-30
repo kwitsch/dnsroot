@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -26,10 +26,11 @@ jobs:
       - name: Go modules are tidy
         run: go mod tidy -diff
       - name: Lint workflows
-        run: docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.12 -color
+        # not the Docker image: ubuntu-slim does not support Docker
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -color
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,5 +39,7 @@ jobs:
         with:
           go-version-file: go.mod
           check-latest: true
+      - name: Build
+        run: go build ./...
       - name: Test
         run: go test -race -count=1 ./...
